@@ -1,0 +1,77 @@
+# AI Recruiter Agent Environment Variables
+# Copy this file to .env and fill in your actual API keys
+
+# =============================================================================
+# REQUIRED API KEYS (Choose based on your configuration)
+# =============================================================================
+
+# LLM Provider API Keys (choose one based on LLM_PROVIDER)
+GROQ_API_KEY=your_groq_api_key_here
+# OPENAI_API_KEY=your_openai_api_key_here  # Uncomment if using OpenAI
+
+# Embedding Provider API Keys (choose one based on EMBEDDING_PROVIDER)
+COHERE_API_KEY=your_cohere_api_key_here
+# OPENAI_API_KEY=your_openai_api_key_here  # Uncomment if using OpenAI embeddings
+
+# Vector Store API Keys (choose one based on VECTOR_STORE_PROVIDER)
+PINECONE_API_KEY=your_pinecone_api_key_here
+PINECONE_ENVIRONMENT=your_pinecone_environment_here  # e.g., gcp-starter, us-west1-gcp
+
+# Optional: LangSmith for tracing and monitoring
+LANGSMITH_API_KEY=your_langsmith_api_key_here
+
+# =============================================================================
+# CONFIGURATION OPTIONS
+# =============================================================================
+
+# LLM Configuration
+LLM_PROVIDER=groq  # Options: groq, openai
+GROQ_MODEL=llama3-70b-8192  # Groq model name
+OPENAI_MODEL=gpt-4  # OpenAI model name
+LLM_TEMPERATURE=0.1
+
+# Embedding Configuration
+EMBEDDING_PROVIDER=cohere  # Options: cohere, openai, sentence-transformers
+COHERE_MODEL=embed-english-v3.0  # Cohere model name
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small  # OpenAI embedding model
+
+# Vector Store Configuration
+VECTOR_STORE_PROVIDER=pinecone  # Options: pinecone, faiss, chroma
+PINECONE_INDEX_NAME=recruiter-candidates  # Your Pinecone index name
+VECTOR_DIMENSION=1024  # Vector dimension for embeddings
+
+# LangSmith Configuration
+LANGSMITH_PROJECT=ai-recruiter-agent  # Your project name
+LANGSMITH_TRACING=true  # Enable/disable tracing
+
+# Search Configuration
+MAX_RESULTS_PER_QUERY=10
+MAX_CANDIDATES_PER_CAMPAIGN=50
+SEARCH_DELAY_SECONDS=2.0
+
+# Scraping Configuration
+SELENIUM_HEADLESS=true
+SELENIUM_TIMEOUT=30
+SCRAPING_DELAY_MIN=2.0
+SCRAPING_DELAY_MAX=4.0
+
+# Evaluation Configuration
+EDUCATION_WEIGHT=0.3
+EXPERIENCE_WEIGHT=0.7
+
+# Scoring Thresholds
+SCORE_STRONGLY_RECOMMEND=80
+SCORE_RECOMMEND=60
+SCORE_CONSIDER=40
+
+# Rate Limiting
+REQUESTS_PER_MINUTE=30
+REQUESTS_PER_HOUR=1000
+
+# File Paths
+OUTPUT_DIR=recruitment_results
+LOG_DIR=logs
+LOG_LEVEL=INFO
+
+# Environment
+ENVIRONMENT=development  # Options: development, production, testing
